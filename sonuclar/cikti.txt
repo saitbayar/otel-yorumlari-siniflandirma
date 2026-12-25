@@ -1,0 +1,64 @@
+Yorum sayısı: 20491
+sinif
+Olumlu     15093
+Olumsuz     3214
+Nötr        2184
+
+Naive Bayes: {'model__alpha': 0.1, 'model__fit_prior': False} | çapraz doğrulama makro F1 = 0.659 ± 0.006
+Lojistik Regresyon: {'model__alpha': 1, 'model__class_weight': 'balanced'} | çapraz doğrulama makro F1 = 0.697 ± 0.007
+
+Genel sonuçlar (test)
+                     Doğruluk  Makro F1
+Model                                 
+Naive Bayes            0.784     0.659
+Lojistik Regresyon     0.828     0.709
+Hep 'Olumlu' diyen     0.737     0.283
+
+Sınıf bazında F1 (test)
+                     Olumsuz   Nötr  Olumlu
+Naive Bayes           0.727  0.366   0.884
+Lojistik Regresyon    0.775  0.438   0.913
+
+Makro F1 farkı (LR - NB) %95 güven aralığı: [0.035, 0.067]
+
+Naive Bayes
+              precision    recall  f1-score   support
+
+     Olumsuz      0.683     0.778     0.727       643
+        Nötr      0.293     0.487     0.366       437
+      Olumlu      0.947     0.828     0.884      3019
+
+    accuracy                          0.784      4099
+   macro avg      0.641     0.698     0.659      4099
+weighted avg      0.836     0.784     0.804      4099
+
+
+Lojistik Regresyon
+              precision    recall  f1-score   support
+
+     Olumsuz      0.759     0.792     0.775       643
+        Nötr      0.367     0.542     0.438       437
+      Olumlu      0.952     0.877     0.913      3019
+
+    accuracy                          0.828      4099
+   macro avg      0.693     0.737     0.709      4099
+weighted avg      0.859     0.828     0.841      4099
+
+
+Kontrol deneyi: her sınıftan 2184 yorum
+Naive Bayes: {'model__alpha': 1.0, 'model__fit_prior': True} | çapraz doğrulama makro F1 = 0.712 ± 0.006
+Lojistik Regresyon: {'model__alpha': 1, 'model__class_weight': 'balanced'} | çapraz doğrulama makro F1 = 0.737 ± 0.011
+                    Doğruluk  Makro F1
+Model                                 
+Naive Bayes            0.719     0.722
+Lojistik Regresyon     0.748     0.745 
+                     Olumsuz   Nötr  Olumlu
+Naive Bayes           0.747  0.614   0.804
+Lojistik Regresyon    0.777  0.625   0.834
+
+Lojistik regresyonda sınıfların en belirleyici kelimeleri
+  Nötr: ok, average, location, good, clean, fine, nice, bit, decent, okay, overall, special
+  Olumlu: great, excellent, loved, perfect, wonderful, fantastic, quiet, helpful, definitely, comfortable, highly, spacious
+  Olumsuz: not, terrible, worst, rude, dirty, poor, no, told, horrible, disappointing, awful, unhelpful
+
+Grafikler ve tablolar: sonuclar
